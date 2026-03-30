@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Español Vivo — Learn Spanish in 20 minutes a day through Mexican art, music, and culture">
+  <meta name="theme-color" content="#0F0B08">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Español Vivo</title>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Español Vivo — Learn Spanish">
+  <meta property="og:description" content="20 minutes a day. Mexican art, music, and culture.">
+  <meta property="og:type" content="website">
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="app-logo">Español<span>Vivo</span></div>
+      <div class="header-right">
+        <div class="header-streak" id="streak-badge">
+          🔥 <span id="streak-count">0</span> días
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main id="main-content">
+      <div style="display:flex;align-items:center;justify-content:center;height:200px;color:rgba(245,237,214,0.3);">
+        Cargando...
+      </div>
+    </main>
+
+    <!-- BOTTOM NAV -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" id="nav-home">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-label">Inicio</span>
+      </button>
+      <button class="nav-btn" id="nav-lessons">
+        <span class="nav-icon">📚</span>
+        <span class="nav-label">Lecciones</span>
+      </button>
+      <button class="nav-btn" id="nav-practice">
+        <span class="nav-icon">🎯</span>
+        <span class="nav-label">Práctica</span>
+      </button>
+      <button class="nav-btn" id="nav-culture">
+        <span class="nav-icon">🎨</span>
+        <span class="nav-label">Cultura</span>
+      </button>
+      <button class="nav-btn" id="nav-chat">
+        <span class="nav-icon">💬</span>
+        <span class="nav-label">Tutor IA</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- Anthropic API proxy script -->
+  <script>
+    // Inject API key from environment (handled by Netlify environment variables)
+    // The fetch in app.js will use this — set ANTHROPIC_API_KEY in Netlify dashboard
+    // and use a Netlify Function as a proxy for security (see /netlify/functions/chat.js)
+    window.CHAT_ENDPOINT = '/api/chat';
+  </script>
+
+  <script src="data/curriculum.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
